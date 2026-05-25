@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIIT スタート</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #06c755;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .message { font-size: 1.2rem; font-weight: bold; }
+    .sub { font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="icon">🏃</div>
+  <div class="message">準備中...</div>
+  <div class="sub">ログを記録しています</div>
+
+  <script>
+    // ★ここを書き換えてください★
+    var GAS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec?action=done&type=tabata';
+    var LIFF_ID = 'YOUR_LIFF_ID';
+    var TIMER_URL = 'https://ahanailab.github.io/Tabata_timer/';
+
+    async function main() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+      } catch (e) {
+        // LIFFの初期化失敗はスキップして続行
+      }
+
+      try {
+        // no-cors: GASにリクエストを送るだけ（レスポンスは読まない）
+        await fetch(GAS_URL, { mode: 'no-cors' });
+      } catch (e) {
+        // ネットワークエラーでもタイマーへ進む
+      }
+
+      window.location.href = TIMER_URL;
+    }
+
+    main();
+  </script>
+</body>
+</html>
